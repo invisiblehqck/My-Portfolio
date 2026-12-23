@@ -1,153 +1,25 @@
 'use strict';
-
-const $ = (selector, root = document) => root.querySelector(selector);
-const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-
-$('#year').textContent = new Date().getFullYear();
-
-// Mobile navigation
-const menuToggle = $('#menuToggle');
-const navLinks = $('#navLinks');
-menuToggle.addEventListener('click', () => {
-  const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-  menuToggle.setAttribute('aria-expanded', String(!isOpen));
-  navLinks.classList.toggle('open', !isOpen);
-});
-$$('.nav-link').forEach(link => link.addEventListener('click', () => {
-  navLinks.classList.remove('open');
-  menuToggle.setAttribute('aria-expanded', 'false');
-}));
-
-// Reveal elements as they enter the viewport.
-const revealItems = $$('.reveal');
-if ('IntersectionObserver' in window) {
-  const revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('in');
-      revealObserver.unobserve(entry.target);
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
-  revealItems.forEach((item, index) => {
-    item.style.transitionDelay = `${Math.min(index % 4, 3) * 65}ms`;
-    revealObserver.observe(item);
-  });
-} else {
-  revealItems.forEach(item => item.classList.add('in'));
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+$('#year').textContent=new Date().getFullYear();
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+const menu=$('#menuToggle'),nav=$('#navLinks');
+menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!open));nav.classList.toggle('open',!open)});
+$$('.nav-link').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
+$$('.filter-button').forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.filter;$$('.filter-button').forEach(x=>{const on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on))});$$('.project-card').forEach(c=>c.classList.toggle('is-hidden',f!=='all'&&c.dataset.category!==f))}));
+const overlay=$('#contact-overlay'),open=$('.contact-card .button-primary'),close=$('.overlay-close');
+const show=()=>{overlay.classList.add('is-open');overlay.setAttribute('aria-hidden','false');close.focus()};
+const hide=()=>{overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');open.focus()};
+open.addEventListener('click',e=>{e.preventDefault();show()});close.addEventListener('click',hide);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('is-open'))hide()});
+overlay.addEventListener('click',e=>{if(e.target===overlay)hide()});
+if(!reduce&&window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
+gsap.from('.hero-title',{y:70,opacity:0,duration:1.1,ease:'power4.out',delay:.12});
+gsap.from('.hero-lead,.hero-actions,.hero-meta',{y:24,opacity:0,stagger:.12,duration:.8,ease:'power3.out',delay:.45});
+gsap.utils.toArray('.section-heading,.project-card,.stack-card,.journey-item,.contact-card').forEach(el=>gsap.from(el,{y:48,opacity:0,duration:.85,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 86%',once:true}}));
+gsap.to('.collab-strings path',{strokeDashoffset:0,stagger:.12,duration:1.5,ease:'power2.out',scrollTrigger:{trigger:'.contact-card',start:'top 80%'}});
 }
-
-// Project filters
-const filterButtons = $$('.filter-button');
-const projectCards = $$('.project-card');
-filterButtons.forEach(button => {
-  button.addEventListener('click', () => {
-    const filter = button.dataset.filter;
-    filterButtons.forEach(item => {
-      const active = item === button;
-      item.classList.toggle('active', active);
-      item.setAttribute('aria-pressed', String(active));
-    });
-    projectCards.forEach(card => {
-      const visible = filter === 'all' || card.dataset.category === filter;
-      card.classList.toggle('is-hidden', !visible);
-    });
-  });
-});
-
-// Gentle 3D tilt for pointer devices. Touch users get the full design without tilt.
-const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-if (finePointer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  $$('.tilt-card').forEach(card => {
-    card.addEventListener('pointermove', event => {
-      const rect = card.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width;
-      const y = (event.clientY - rect.top) / rect.height;
-      const rotateY = (x - 0.5) * 5;
-      const rotateX = (0.5 - y) * 4;
-      card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-2px)`;
-    });
-    card.addEventListener('pointerleave', () => { card.style.transform = ''; });
-  });
-
-  const glow = $('.cursor-glow');
-  window.addEventListener('pointermove', event => {
-    glow.style.left = `${event.clientX}px`;
-    glow.style.top = `${event.clientY}px`;
-  }, { passive: true });
-
-  const scene = $('#coreScene');
-  const visual = $('.hero-visual');
-  visual.addEventListener('pointermove', event => {
-    const rect = visual.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-    scene.style.transform = `rotateX(${-12 - y * 9}deg) rotateY(${-22 + x * 13}deg)`;
-  });
-  visual.addEventListener('pointerleave', () => { scene.style.transform = ''; });
-}
-
-// Quiet animated starfield background; no external graphics dependency.
-const canvas = $('#starfield');
-const context = canvas.getContext && canvas.getContext('2d');
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (context && !reduceMotion) {
-  let width = 0, height = 0, stars = [], raf = 0;
-  const makeStars = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    width = window.innerWidth;
-    height = window.innerHeight;
-    canvas.width = Math.floor(width * dpr);
-    canvas.height = Math.floor(height * dpr);
-    canvas.style.width = `${width}px`;
-    canvas.style.height = `${height}px`;
-    context.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = Math.min(105, Math.floor(width * height / 11500));
-    stars = Array.from({ length: count }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      r: Math.random() * 1.15 + 0.25,
-      a: Math.random() * 0.55 + 0.12,
-      speed: Math.random() * 0.15 + 0.025,
-      phase: Math.random() * Math.PI * 2
-    }));
-  };
-  const draw = time => {
-    context.clearRect(0, 0, width, height);
-    stars.forEach(star => {
-      const twinkle = star.a * (0.7 + Math.sin(time * 0.0007 + star.phase) * 0.3);
-      context.beginPath();
-      context.arc(star.x, star.y, star.r, 0, Math.PI * 2);
-      context.fillStyle = `rgba(174, 220, 255, ${twinkle})`;
-      context.fill();
-      star.y -= star.speed;
-      if (star.y < -3) { star.y = height + 3; star.x = Math.random() * width; }
-    });
-    raf = window.requestAnimationFrame(draw);
-  };
-  makeStars();
-  raf = window.requestAnimationFrame(draw);
-  let resizeTimer;
-  window.addEventListener('resize', () => {
-    window.clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(makeStars, 120);
-  }, { passive: true });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) window.cancelAnimationFrame(raf);
-    else raf = window.requestAnimationFrame(draw);
-  });
-}
-
-// Highlight the current section in navigation.
-const sections = $$('main section[id]');
-if ('IntersectionObserver' in window) {
-  const sectionObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      $$('.nav-link').forEach(link => {
-        const active = link.getAttribute('href') === `#${entry.target.id}`;
-        link.classList.toggle('active', active);
-      });
-    });
-  }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
-  sections.forEach(section => sectionObserver.observe(section));
-}
+const torch=$('.torch-layer');let frame=0,x=innerWidth/2,y=innerHeight/2;
+if(fine&&!reduce){torch.classList.add('torch-active');document.addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;if(!frame)frame=requestAnimationFrame(()=>{torch.style.setProperty('--torch-x',x+'px');torch.style.setProperty('--torch-y',y+'px');frame=0})},{passive:true})}
+else{torch.classList.add('torch-static');torch.addEventListener('click',e=>{torch.style.setProperty('--torch-x',e.clientX+'px');torch.style.setProperty('--torch-y',e.clientY+'px')})}
+const sections=$$('main section[id]');if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('.nav-link').forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}}),{rootMargin:'-35% 0px -55% 0px'});sections.forEach(s=>io.observe(s))}
