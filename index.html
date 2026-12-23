@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080b16">
+  <meta name="theme-color" content="#0b0b0a">
   <meta name="description" content="Satyam Gupta — Full-stack developer, AI/ML enthusiast and cybersecurity practitioner building useful digital experiences.">
   <meta property="og:title" content="Satyam Gupta — Developer Portfolio">
   <meta property="og:description" content="Full-stack development • AI/ML • Cybersecurity">
@@ -12,12 +12,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script type="module" src="script.js"></script>
 </head>
 <body>
   <div class="noise" aria-hidden="true"></div>
-  <canvas id="starfield" aria-hidden="true"></canvas>
-  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="torch-layer" aria-hidden="true"></div>
+  
+  
 
   <header class="topbar">
     <a class="brand" href="#home" aria-label="Satyam Gupta home">
@@ -39,7 +42,7 @@
     <section class="hero section-shell" id="home">
       <div class="hero-copy">
         <div class="eyebrow reveal"><span class="eyebrow-line"></span> INDEPENDENT DEVELOPER <span class="eyebrow-dot">✳</span> INDIA</div>
-        <h1 class="hero-title reveal">I build things<br>for the <span class="gradient-text">next internet.</span></h1>
+        <h1 class="hero-title reveal">I build for<br>the <span class="gradient-text">real world.</span></h1>
         <p class="hero-lead reveal">I'm <strong>Satyam Gupta</strong> — a developer exploring the intersection of full-stack engineering, AI and cybersecurity. I turn curious ideas into useful, thoughtful digital products.</p>
         <div class="hero-actions reveal">
           <a class="button button-primary" href="#work">Explore my work <span aria-hidden="true">↗</span></a>
@@ -83,7 +86,7 @@
 
     <section class="intro-strip">
       <div class="strip-track" aria-label="Areas of interest">
-        <span>FULL-STACK DEVELOPMENT</span><i>✳</i><span>ARTIFICIAL INTELLIGENCE</span><i>✳</i><span>CYBERSECURITY</span><i>✳</i><span>OPEN SOURCE</span><i>✳</i><span>CLOUD & AUTOMATION</span><i>✳</i>
+        <span>FULL-STACK ENGINEERING</span><i>✳</i><span>ARTIFICIAL INTELLIGENCE</span><i>✳</i><span>CYBERSECURITY</span><i>✳</i><span>OPEN SOURCE</span><i>✳</i><span>CLOUD & AUTOMATION</span><i>✳</i>
       </div>
     </section>
 
@@ -123,22 +126,22 @@
         <div class="project-grid" id="projectGrid">
           <article class="project-card project-wide tilt-card reveal" data-category="ai">
             <div class="project-art art-ai"><div class="art-grid"></div><div class="ai-orb"><span></span><span></span><span></span></div><div class="art-label">GENERATIVE SYSTEMS / 001</div><div class="art-code">0101<br>1010<br>0110</div></div>
-            <div class="project-info"><div class="project-topline"><span class="project-type">AI PRODUCT</span><span class="project-number">01 / 04</span></div><h3>AI SaaS Studio</h3><p>A multi-tool AI product concept for generating images, articles, titles and blog content, with resume analysis as a practical utility.</p><div class="tag-row"><span>AI/ML</span><span>JavaScript</span><span>APIs</span></div><a class="project-link" href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="Replace with AI SaaS project repository">View project <span>↗</span></a></div>
+            <div class="project-info"><div class="project-topline"><span class="project-type">AI PRODUCT</span><span class="project-number">01 / 04</span></div><h3>AI SaaS Studio</h3><p>An AI-powered SaaS platform with five tools spanning image generation, writing, resume review and image editing.</p><div class="tag-row"><span>AI/ML</span><span>JavaScript</span><span>APIs</span></div><a class="project-link" href="https://github.com/invisiblehqck/AI-SAAS-platform" target="_blank" rel="noopener noreferrer">View project <span>↗</span></a></div>
           </article>
           <article class="project-card tilt-card reveal" data-category="tools">
             <div class="project-art art-iot"><div class="iot-house"><div class="house-roof"></div><div class="house-body"><span class="window"></span><span class="window"></span><span class="door"></span></div></div><div class="iot-wave wave-1"></div><div class="iot-wave wave-2"></div><div class="art-label">CONNECTED LIVING / 002</div></div>
-            <div class="project-info"><div class="project-topline"><span class="project-type">IOT / EMBEDDED</span><span class="project-number">02 / 04</span></div><h3>ESP32 Smart Home</h3><p>Wi-Fi connected home automation with relay control, embedded C++ and a lightweight web dashboard.</p><div class="tag-row"><span>ESP32</span><span>C++</span><span>IoT</span></div><a class="project-link" href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="Replace with Smart Home project repository">View project <span>↗</span></a></div>
+            <div class="project-info"><div class="project-topline"><span class="project-type">IOT / EMBEDDED</span><span class="project-number">02 / 04</span></div><h3>ESP32 Smart Home</h3><p>Wi-Fi connected home automation with relay control, embedded C++ and a lightweight web dashboard.</p><div class="tag-row"><span>ESP32</span><span>C++</span><span>IoT</span></div><a class="project-link" href="https://github.com/invisiblehqck/esp8266-home-automation" target="_blank" rel="noopener noreferrer">View project <span>↗</span></a></div>
           </article>
           <article class="project-card tilt-card reveal" data-category="tools">
             <div class="project-art art-scraper"><div class="terminal-window"><div class="terminal-bar"><i></i><i></i><i></i><span>job_finder.py</span></div><div class="terminal-line"><b>$</b> python job_finder.py</div><div class="terminal-line dim">Scanning public listings...</div><div class="terminal-line success">✓ Results parsed</div><div class="terminal-line"><span class="terminal-block"></span><span class="terminal-block short"></span></div></div><div class="art-label">AUTOMATION / 003</div></div>
-            <div class="project-info"><div class="project-topline"><span class="project-type">DEVELOPER TOOL</span><span class="project-number">03 / 04</span></div><h3>Government Job Tracker</h3><p>A Python desktop utility using Tkinter, Requests and BeautifulSoup to collect and display public job listings.</p><div class="tag-row"><span>Python</span><span>Tkinter</span><span>Web scraping</span></div><a class="project-link" href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="Replace with job tracker project repository">View project <span>↗</span></a></div>
+            <div class="project-info"><div class="project-topline"><span class="project-type">DEVELOPER TOOL</span><span class="project-number">03 / 04</span></div><h3>Government Job Tracker</h3><p>A Python desktop utility using Tkinter, Requests and BeautifulSoup to collect and display public job listings.</p><div class="tag-row"><span>Python</span><span>Tkinter</span><span>Web scraping</span></div><a class="project-link" href="https://github.com/invisiblehqck/Web-Scraping-Tool" target="_blank" rel="noopener noreferrer">View project <span>↗</span></a></div>
           </article>
           <article class="project-card project-wide tilt-card reveal" data-category="web">
             <div class="project-art art-web3"><div class="web3-network"><span class="net-node n1"></span><span class="net-node n2"></span><span class="net-node n3"></span><span class="net-node n4"></span><span class="net-node n5"></span><svg viewBox="0 0 500 260" role="img" aria-label="Abstract connected network"><path d="M55 130 L160 55 L255 130 L365 55 L450 145 L350 220 L255 130 L150 210 L55 130 M160 55 L150 210 M365 55 L350 220"/></svg><div class="network-core">ELINK</div></div><div class="art-label">SOCIAL TRUST PROTOCOL / 004</div></div>
-            <div class="project-info"><div class="project-topline"><span class="project-type">WEB3 / PROTOCOL</span><span class="project-number">04 / 04</span></div><h3>ELINK — Social Trust Layer</h3><p>A Web3 concept connecting social identity, trust graphs, AI growth agents and reward mechanisms through a developer-friendly SDK.</p><div class="tag-row"><span>Web3</span><span>Identity</span><span>SDK</span></div><a class="project-link" href="https://github.com/The-AI-gUi" target="_blank" rel="noopener noreferrer">Explore organization <span>↗</span></a></div>
+            <div class="project-info"><div class="project-topline"><span class="project-type">WEB3 / PROTOCOL</span><span class="project-number">04 / 04</span></div><h3>ELINK — Social Trust Layer</h3><p>A Web3 concept connecting social identity, trust graphs, AI growth agents and reward mechanisms through a developer-friendly SDK.</p><div class="tag-row"><span>Web3</span><span>Identity</span><span>SDK</span></div><a class="project-link" href="https://github.com/S-E-N-E-T-E-L" target="_blank" rel="noopener noreferrer">Explore organization <span>↗</span></a></div>
           </article>
         </div>
-        <p class="project-note"><span>✳</span> Replace the example repository links with the exact URLs for each project before publishing.</p>
+        <p class="project-note"><span>✳</span> Selected work, built through experimentation and shipped in the open.</p>
       </div>
     </section>
 
@@ -165,16 +168,17 @@
     </section>
 
     <section class="contact-section section-shell" id="contact">
-      <div class="contact-card reveal">
+      <div class="contact-card reveal"><div class="collab-strings" aria-hidden="true"><svg viewBox="0 0 520 180"><path d="M20 160 C120 120 160 30 270 75 S390 130 500 20"/><path d="M20 160 C130 145 170 65 280 95 S390 150 500 45"/><path d="M20 160 C100 100 200 110 300 115 S400 160 500 70"/></svg></div>
         <div class="contact-orb orb-left"></div><div class="contact-orb orb-right"></div>
-        <span class="section-kicker">05 — YOUR MOVE</span>
+        <span class="section-kicker">05 — YOUR MOVE / LET’S COLLABORATE</span>
         <h2>Have a good problem?<br><span class="gradient-text">Let's build something.</span></h2>
         <p>Open to internships, collaborations, freelance projects and conversations with people who like building useful things.</p>
-        <div class="contact-actions"><a class="button button-primary" href="mailto:theaiguy.team@gmail.com?subject=Let's%20build%20something">Start a conversation <span>↗</span></a><a class="button button-ghost" href="https://github.com/invisiblehqck" target="_blank" rel="noopener noreferrer">GitHub profile <span>↗</span></a></div>
-        <div class="contact-links"><a href="mailto:theaiguy.team@gmail.com">theaiguy.team@gmail.com</a><span></span><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a><span></span><a href="https://github.com/invisiblehqck" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        <div class="contact-actions"><a class="button button-primary" href="mailto:satyamgupta97180@gmail.com?subject=Let's%20build%20something">Start a conversation <span>↗</span></a><a class="button button-ghost" href="https://github.com/invisiblehqck" target="_blank" rel="noopener noreferrer">GitHub profile <span>↗</span></a></div>
+        <div class="contact-links"><a href="mailto:satyamgupta97180@gmail.com">satyamgupta97180@gmail.com</a><span></span><a href="https://linkedin.com/in/satyam-gupta-0b0637294" target="_blank" rel="noopener noreferrer">LinkedIn</a><span></span><a href="https://github.com/invisiblehqck" target="_blank" rel="noopener noreferrer">GitHub</a></div>
       </div>
     </section>
   </main>
+  <div id="contact-overlay" class="contact-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="overlay-title"><button class="overlay-close" aria-label="Close contact panel">×</button><span class="section-kicker">OPEN CHANNEL</span><h2 id="overlay-title">Let’s make<br>something matter.</h2><a href="mailto:satyamgupta97180@gmail.com">satyamgupta97180@gmail.com ↗</a><a href="https://linkedin.com/in/satyam-gupta-0b0637294" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/invisiblehqck" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
 
   <footer class="footer section-shell"><a class="brand footer-brand" href="#home"><span class="brand-mark">SG<span>.</span></span></a><p>Designed with curiosity. Built with intent.</p><span>© <span id="year"></span> Satyam Gupta</span><a class="back-top" href="#home" aria-label="Back to top">↑</a></footer>
 </body>
